@@ -14,6 +14,7 @@ const FaqPage = lazy(() => import('@/pages/FaqPage'));
 const TroubleshootingPage = lazy(() => import('@/pages/TroubleshootingPage'));
 const ProgressPage = lazy(() => import('@/pages/ProgressPage'));
 const HowThisSiteWorks = lazy(() => import('@/pages/HowThisSiteWorks'));
+const ConsoleTour = lazy(() => import('@/pages/ConsoleTour'));
 const Styleguide = lazy(() => import('@/pages/Styleguide'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
 
@@ -29,6 +30,7 @@ const router = createBrowserRouter([
       { path: '/setup/:slug', element: <SetupGuidePage /> },
       { path: '/services', element: <ServicesIndex /> },
       { path: '/services/:slug', element: <ServicePage /> },
+      { path: '/console-tour', element: <ConsoleTour /> },
       { path: '/faq', element: <FaqPage /> },
       { path: '/troubleshooting', element: <TroubleshootingPage /> },
       { path: '/progress', element: <ProgressPage /> },

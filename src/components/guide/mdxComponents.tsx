@@ -6,6 +6,7 @@ import { Callout } from '@/components/ui/Callout';
 import { CodeBlock, parseLineRanges } from '@/components/ui/CodeBlock';
 import { Checkpoint, Cleanup, ConsoleStep } from './Boxes';
 import { Command } from './Command';
+import { ConsoleShot } from './ConsoleShot';
 import { Concept, FaqItem, FaqList, KeyConcepts, Term, WhenToUse } from './Extras';
 import { Prerequisite } from './Prerequisite';
 import { Quiz } from './Quiz';
@@ -53,6 +54,7 @@ export const mdxComponents: MDXComponents = {
   Prerequisite,
   Command,
   ConsoleStep,
+  ConsoleShot,
   Checkpoint,
   Cleanup,
   Callout,

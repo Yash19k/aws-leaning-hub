@@ -44,6 +44,7 @@ const pages: Page[] = [
   { route: 'projects', title: 'Projects', description: 'Real serverless AWS projects you can explore box by box and build yourself.' },
   { route: 'setup', title: 'Set up AWS', description: 'Create and secure your AWS account, set a billing alarm and install your tools, one short guide at a time.' },
   { route: 'services', title: 'Service library', description: 'Every AWS service used in the projects, explained with an analogy, key ideas and a quiz.' },
+  { route: 'console-tour', title: 'AWS Console tour', description: 'Real AWS Console screenshots of DropVault, Quibble and RepoLedger, with the important settings marked and explained.' },
   { route: 'faq', title: 'FAQ', description: 'Beginner questions about AWS accounts, billing, safety, learning paths and certifications.' },
   { route: 'troubleshooting', title: 'Troubleshooting', description: 'Paste an AWS error message to find what it means and how to fix it.' },
   { route: 'progress', title: 'Your progress', description: 'Badges and progress saved in this browser.' },

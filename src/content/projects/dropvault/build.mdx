@@ -237,6 +237,12 @@ The bucket also has `force_destroy = true`, so `terraform destroy` can delete it
 
 The second table, `users` (in `auth.tf`), is simpler: one item per account, keyed by email.
 
+<ConsoleShot id="dv-s3-block-public" />
+
+<ConsoleShot id="dv-s3-lifecycle" />
+
+<ConsoleShot id="dv-ddb-table" />
+
 </Step>
 
 <Step number={5} title="The functions: lambda.tf and layers.tf">
@@ -282,6 +288,10 @@ resource "null_resource" "layers_build" {
 ```
 
 `build.sh` asks pip for `manylinux2014_x86_64` wheels for Python 3.13, which is what runs on Lambda. This is the reason for the two Windows settings you will add in Step 16: Terraform needs to know where bash (`bash_bin`) and Python (`python_bin`) are.
+
+<ConsoleShot id="dv-lambda-list" />
+
+<ConsoleShot id="dv-lambda-config" />
 
 </Step>
 
@@ -332,6 +342,10 @@ The validation expression lets API Gateway reject a missing or malformed header 
 **`auth.tf`** creates the users table, a random 48-character secret that signs tokens, the auth Lambda (with 1024 MB of memory, because password hashing is CPU-heavy and Lambda gives more CPU with more memory), and the public routes `/v1/users`, `/v1/login`, `/v1/userinfo`, `/v1/logout` and `/v1/refresh-token`.
 
 **`qr.tf`** creates the links Lambda and its routes: the owner's `.../qr` and `.../links` routes (protected) and the public `GET` and `POST /v1/d/{code}`.
+
+<ConsoleShot id="dv-api-resources" />
+
+<ConsoleShot id="dv-api-authorizer" />
 
 </Step>
 
@@ -401,6 +415,8 @@ Brand-new AWS accounts can't create CloudFront distributions until AWS Support h
 
 </Callout>
 
+<ConsoleShot id="dv-amplify" />
+
 </Step>
 
 <Step number={9} title="Extra credit files (skim these)">
@@ -412,6 +428,8 @@ These add the grown-up features. You can deploy and use DropVault without unders
 - **`kms.tf`**: the optional KMS key for `kms_mode = "shared"`, and a destroy-time script that removes per-user keys created at runtime.
 - **`domain.tf`**: an optional custom domain for the API (`api_domain_name`), with its own HTTPS certificate.
 - **`outputs.tf`**: values Terraform prints after `apply`, like `api_url` and `web_url`. `deploy.sh` reads them.
+
+<ConsoleShot id="dv-alarms" />
 
 </Step>
 

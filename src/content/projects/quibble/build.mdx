@@ -269,6 +269,8 @@ Think of a supermarket with one checkout counter versus ten. Quibble opens a sep
 
 And the Games header is the opposite: one small item that changes only when the game moves to a new phase. That split, **state divided by who writes it**, is the core design idea of the whole project.
 
+<ConsoleShot id="qz-ddb-tables" />
+
 </Step>
 
 <Step number={6} title="The website bucket">
@@ -310,6 +312,8 @@ Players use the bucket's HTTPS address, `https://<bucket>.s3.<region>.amazonaws.
 Everything in it is public. The only generated file, `config.js`, contains just the two API URLs. Passwords and the JWT secret never come near it.
 
 </Callout>
+
+<ConsoleShot id="qz-s3-website" />
 
 </Step>
 
@@ -435,6 +439,8 @@ Each of the three functions also gets an `AWS::Lambda::Permission`, which allows
   explanation="The frame says action: 'message'. No route has that name, so it goes to $default, and ws-message reads event: 'answer:submit' itself. $connect only runs during the handshake."
 />
 
+<ConsoleShot id="qz-ws-routes" />
+
 </Step>
 
 <Step number={9} title="The functions and their permissions">
@@ -500,6 +506,10 @@ The game-timer has a few special settings:
 - **`Timeout: 120`**, because the timer stays awake for a whole question, which can be 20 or 25 seconds plus the grace period.
 - **`RecursiveLoop: Allow`**, because the timer keeps scheduling itself, and Lambda's loop detection would otherwise stop it mid-game.
 - **`EventInvokeConfig`**: if a timer run fails, Lambda retries it twice; if Lambda is busy, the event waits in a queue for up to 10 minutes instead of being dropped.
+
+<ConsoleShot id="qz-lambda-list" />
+
+<ConsoleShot id="qz-schedules" />
 
 </Step>
 
@@ -933,6 +943,8 @@ The script prints the exact `sam deploy` line it runs (with `JwtSecret=****`). C
 Anyone with this secret could sign login tokens for any user, including the admin. It is git-ignored; never commit it or paste it anywhere. If you delete it, the next deploy generates a new one and everyone has to log in again.
 
 </Callout>
+
+<ConsoleShot id="qz-stack-resources" />
 
 </Step>
 

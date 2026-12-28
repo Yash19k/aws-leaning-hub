@@ -7,6 +7,7 @@ export const MDX_COMPONENT_NAMES = [
   'Prerequisite',
   'Command',
   'ConsoleStep',
+  'ConsoleShot',
   'Checkpoint',
   'Cleanup',
   'Callout',

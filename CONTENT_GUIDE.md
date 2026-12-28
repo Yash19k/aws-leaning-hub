@@ -56,6 +56,8 @@ Markdown content. Leave a blank line after the opening tag and before the closin
 What to type or pick on that screen. TODO(verify) if you are unsure of a label.
 </ConsoleStep>
 
+<ConsoleShot id="dv-ddb-table" />
+
 <Checkpoint output={`Apply complete! Resources: 74 added`}>
 What the student should see now.
 </Checkpoint>
@@ -94,6 +96,10 @@ Fenced code blocks become highlighted code with a copy button. Add a file name a
 ````
 
 Languages: `bash powershell python javascript json yaml hcl toml ini typescript`.
+
+`<ConsoleShot>` shows a real console screenshot from `src/content/console-tour/tour.ts` (image in
+`public/console/<id>.webp`) with its numbered explanations. Before adding an image, replace the account
+number, email addresses, API IDs and any secret values in it: this repo and site are public.
 
 ### MDX gotchas
 

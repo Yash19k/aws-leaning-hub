@@ -31,6 +31,7 @@ export function Footer() {
           <ul className="space-y-2 text-sm">
             <li><Link to="/setup" className="text-muted hover:text-ink">Set up AWS</Link></li>
             <li><Link to="/services" className="text-muted hover:text-ink">Service library</Link></li>
+            <li><Link to="/console-tour" className="text-muted hover:text-ink">Console tour</Link></li>
             <li><Link to="/faq" className="text-muted hover:text-ink">FAQ</Link></li>
             <li><Link to="/troubleshooting" className="text-muted hover:text-ink">Troubleshooting</Link></li>
           </ul>

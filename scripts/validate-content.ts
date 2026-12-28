@@ -11,7 +11,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { compile } from '@mdx-js/mdx';
 import { MDX_COMPONENT_NAMES } from '../src/components/guide/mdx-names';
-import type { FaqItem, Project, ServiceMeta, SetupGuide, TroubleshootingItem, ComingSoonProject } from '../src/lib/types';
+import type { FaqItem, Project, ServiceMeta, SetupGuide, TroubleshootingItem, ComingSoonProject, ConsoleShotData } from '../src/lib/types';
 import { mdxOptions } from './mdx-options';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -48,6 +48,9 @@ const faq = await load<FaqItem[]>(path.join(CONTENT, 'faq', 'faq.ts'), 'faqItems
 const trouble = await load<TroubleshootingItem[]>(path.join(CONTENT, 'troubleshooting', 'troubleshooting.ts'), 'troubleshootingItems');
 const coming = await load<ComingSoonProject[]>(path.join(CONTENT, 'coming-soon.ts'), 'comingSoon');
 
+const shots = await load<ConsoleShotData[]>(path.join(CONTENT, 'console-tour', 'tour.ts'), 'consoleShots');
+const shotIds = new Set(shots.map((s) => s.id));
+
 const serviceSlugs = new Set(services.map((s) => s.slug));
 const guideSlugs = new Set(guides.map((g) => g.slug));
 
@@ -75,7 +78,7 @@ function routeExists(raw: string): boolean {
   const url = raw.split(/[?#]/)[0].replace(/\/$/, '') || '/';
   // A path with a file extension is a static file: it must exist in public/.
   if (/\.[a-z0-9]{2,5}$/i.test(url)) return existsSync(path.join(ROOT, 'public', url));
-  const fixed = ['/', '/projects', '/setup', '/services', '/faq', '/troubleshooting', '/progress', '/how-this-site-works', '/styleguide', '/404'];
+  const fixed = ['/', '/projects', '/setup', '/services', '/console-tour', '/faq', '/troubleshooting', '/progress', '/how-this-site-works', '/styleguide', '/404'];
   if (fixed.includes(url)) return true;
   let m = /^\/projects\/([^/]+)(\/build)?$/.exec(url);
   if (m) return projectSlugs.has(m[1]);
@@ -122,6 +125,13 @@ for (const t of trouble) {
   if (!t.fix.length) err(`troubleshooting.ts#${t.id}`, 'needs at least one fix step');
 }
 for (const c of coming) for (const s of c.services) if (!serviceSlugs.has(s)) err(`coming-soon.ts#${c.slug}`, `unknown service "${s}"`);
+
+// ------------------------------------------------------------------ console tour
+for (const d of dupes(shots.map((s) => s.id))) err('tour.ts', `duplicate shot id ${d}`);
+for (const s of shots) {
+  if (!existsSync(path.join(ROOT, 'public', 'console', `${s.id}.webp`))) err(`tour.ts#${s.id}`, `missing image public/console/${s.id}.webp`);
+  if (s.serviceSlug && !serviceSlugs.has(s.serviceSlug)) err(`tour.ts#${s.id}`, `unknown service "${s.serviceSlug}"`);
+}
 
 // ------------------------------------------------------------------ projects
 const NODE = { desktop: { w: 176, h: 64 }, mobile: { w: 156, h: 60 } };
@@ -293,6 +303,9 @@ for (const file of walk(CONTENT)) {
   });
   for (const m of codeless.matchAll(/<ServiceChip\s+slug=["']([^"']+)["']/g)) {
     if (!serviceSlugs.has(m[1])) err(where, `<ServiceChip slug="${m[1]}"> is not a service`);
+  }
+  for (const m of codeless.matchAll(/<ConsoleShot\s+id=["']([^"']+)["']/g)) {
+    if (!shotIds.has(m[1])) err(where, `<ConsoleShot id="${m[1]}"> is not in console-tour/tour.ts`);
   }
   checkLinks(where, codeless);
 }

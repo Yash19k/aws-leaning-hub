@@ -20,6 +20,10 @@ export default function ProjectsPage() {
         <p className="mt-4 text-lg leading-relaxed text-muted">
           Each one is a complete, working app. Explore the architecture first, then build it in your own account.
         </p>
+        <p className="mt-3 text-lg leading-relaxed text-muted">
+          Want to see them running? Take the{' '}
+          <Link to="/console-tour" className="text-link">AWS Console tour</Link>: real screenshots with the settings explained.
+        </p>
       </header>
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {ordered.map((p, i) => (

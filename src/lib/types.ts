@@ -305,3 +305,30 @@ export interface ComingSoonProject {
   difficulty: Difficulty;
   services: string[];
 }
+
+// ---------------------------------------------------------------- AWS Console tour
+
+export interface ConsoleTourProject {
+  id: 'dropvault' | 'quibble' | 'repoledger';
+  name: string;
+  intro: string;
+  /** Page on this site, or an external link when there isn't one. */
+  to?: string;
+  href?: string;
+}
+
+export interface ConsoleShotData {
+  /** Also the file name: public/console/<id>.webp */
+  id: string;
+  project: ConsoleTourProject['id'];
+  serviceSlug?: string;
+  title: string;
+  /** Where to click in the AWS Console. */
+  path: string[];
+  alt: string;
+  text: string;
+  width: number;
+  height: number;
+  /** Explains the numbered markers drawn on the image, in order (1, 2, 3...). */
+  marks: { label: string; text: string }[];
+}

@@ -2,6 +2,7 @@
 import type Fuse from 'fuse.js';
 import { allProjects, guides, projects, rawMdxLoaders, services } from './content';
 import { plain } from './markdown';
+import { consoleShots } from '@/content/console-tour/tour';
 import type { FaqItem, TroubleshootingItem } from './types';
 
 export type SearchKind = 'project' | 'node' | 'service' | 'guide' | 'step' | 'faq' | 'error' | 'page';
@@ -99,6 +100,9 @@ function staticEntries(faqItems: FaqItem[], troubleshootingItems: Troubleshootin
       href: `/troubleshooting#${t.id}`,
       keywords: `${t.errorMessage} ${(t.keywords ?? []).join(' ')}`,
     });
+  }
+  for (const s of consoleShots) {
+    out.push({ id: `console:${s.id}`, kind: 'page', title: `${s.title} (screenshot)`, subtitle: plain(s.text), href: `/console-tour#${s.project}`, keywords: `console screenshot ${s.path.join(' ')} ${s.marks.map((m) => m.label).join(' ')}` });
   }
   out.push(
     { id: 'page:progress', kind: 'page', title: 'Your progress and badges', subtitle: 'Badges you have earned', href: '/progress', keywords: 'badges progress reset' },
